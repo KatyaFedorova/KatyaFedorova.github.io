@@ -59,17 +59,24 @@
     <article class="proj reveal">
       <div class="proj__body">
         <h2 class="proj__title">Business Idea Evaluator</h2>
-        <p class="proj__meta">Python · FastAPI · Pydantic · Anthropic SDK · spec-driven + TDD</p>
+        <p class="proj__meta">Python · FastAPI · Pydantic · Claude + open models · Langfuse · spec-driven + TDD</p>
 
-        <p>A sceptical early-stage investor in a web page — and a graded LLM eval pipeline that
-           proves it behaves. You describe a business idea; it asks the questions whose answers
-           would most change its verdict. The interesting half is the proof: eight graded eval
-           cases check behaviour rather than format (no early verdict, vague answers sent back,
-           a prompt injection hidden in the idea text ignored), structural graders paired with
-           an LLM judge on a cheaper model, over a pyramid of 111 unit, 40 contract and 3 opt-in
-           live tests. Cost is a first-class requirement: every call is priced and three spending
-           ceilings are enforced before the API call. Built spec-first with GitHub Spec Kit and
-           strict TDD.</p>
+        <p>A sceptical early-stage investor in a web page — and the LLMOps stack that proves it
+           behaves. You describe a business idea; it asks the questions whose answers would most
+           change its verdict, sends vague answers back, and only then decides. The interesting
+           half is the proof: 25 graded eval cases check behaviour rather than format, scored by
+           13 deterministic graders and an LLM judge with a 10-dimension rubric and a failure
+           floor. Prompts are versioned in Langfuse and released by label — the eval suite runs
+           against <code>staging</code>, and <code>production</code> only moves to a version that
+           passed. Every call is traced and priced, and spending ceilings are enforced before the
+           API call. Underneath: 218 unit, 48 contract and 3 opt-in live tests, built spec-first
+           with GitHub Spec Kit and strict TDD.</p>
+
+        <p>The part I'm proudest of is the loop from production back to the dataset. Reviewing
+           real sessions in Langfuse showed founders with vague answers still getting a confident
+           verdict — something no unit test could see. Those sessions became regression cases,
+           and the suite now catches it. The same suite caught a prompt change that read well and
+           did nothing, before it shipped.</p>
 
         <p class="proj__honest"><b>What I'd do differently:</b> pay attention to the cost of the
            evaluation pipeline far earlier — at the specification stage, not after it works. I'd
@@ -77,15 +84,15 @@
            before running the pipeline rather than discovering the bill afterwards.</p>
 
         <p class="links links--sm">
+          <a href="https://business-idea-evaluator-rose.vercel.app" target="_blank" rel="noopener">Live demo</a>
           <a href="https://github.com/KatyaFedorova/business-idea-evaluator" target="_blank" rel="noopener">Code on GitHub</a>
         </p>
       </div>
 
       <div class="proj__media">
-        <!-- Replace with:
-             <video src="assets/business-idea-evaluator.mp4" controls playsinline preload="metadata"></video>
-             <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe> -->
-        <div class="media-placeholder"><span aria-hidden="true">▶</span><p>video coming</p></div>
+        <a href="https://business-idea-evaluator-rose.vercel.app" target="_blank" rel="noopener">
+          <img src="assets/business-idea-evaluator.jpg" alt="Business Idea Evaluator: a verdict naming contradictions in the founder's answers and existing competitors" loading="lazy">
+        </a>
       </div>
     </article>
 
