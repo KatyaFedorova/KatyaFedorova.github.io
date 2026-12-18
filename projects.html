@@ -59,15 +59,16 @@
     <article class="proj reveal">
       <div class="proj__body">
         <h2 class="proj__title">Business Idea Evaluator</h2>
-        <p class="proj__meta">Python · FastAPI · Pydantic · Claude + open models · Langfuse · spec-driven + TDD</p>
+        <p class="proj__meta">LLM product · AI evaluation · LLMOps</p>
 
-        <p>A sceptical early-stage investor in a web page — and the LLMOps stack that proves it
-           behaves: 25 graded eval cases, 13 deterministic graders and an LLM judge. Prompts are
-           versioned in Langfuse and reach production only after they pass; every call is traced
-           and priced.</p>
+        <p>A sceptical early-stage investor in a web page. Describe a business idea and it asks
+           the questions that would most change its verdict, sends vague answers back, then
+           decides — with real competitors, the riskiest assumption and a two-week validation
+           plan. Every prompt change is proven by 25 graded eval cases before it reaches users.</p>
 
-        <p>Proudest of: turning production failures into regression cases. Vague answers were
-           getting confident verdicts — invisible to unit tests, now caught by the suite.</p>
+        <p><b>Tools:</b> Python, FastAPI, Pydantic · Claude (Anthropic SDK), Groq, OpenAI-compatible
+           APIs · Langfuse: tracing, prompt management, datasets, experiments · LLM-as-a-judge
+           rubric, deterministic graders · pytest, TDD, GitHub Spec Kit · Claude Code · Vercel</p>
 
         <p class="proj__honest"><b>What I'd do differently:</b> budget the eval pipeline at the
            spec stage, not after the bill arrives.</p>
