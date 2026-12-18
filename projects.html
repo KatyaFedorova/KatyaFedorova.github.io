@@ -62,26 +62,15 @@
         <p class="proj__meta">Python · FastAPI · Pydantic · Claude + open models · Langfuse · spec-driven + TDD</p>
 
         <p>A sceptical early-stage investor in a web page — and the LLMOps stack that proves it
-           behaves. You describe a business idea; it asks the questions whose answers would most
-           change its verdict, sends vague answers back, and only then decides. The interesting
-           half is the proof: 25 graded eval cases check behaviour rather than format, scored by
-           13 deterministic graders and an LLM judge with a 10-dimension rubric and a failure
-           floor. Prompts are versioned in Langfuse and released by label — the eval suite runs
-           against <code>staging</code>, and <code>production</code> only moves to a version that
-           passed. Every call is traced and priced, and spending ceilings are enforced before the
-           API call. Underneath: 218 unit, 48 contract and 3 opt-in live tests, built spec-first
-           with GitHub Spec Kit and strict TDD.</p>
+           behaves: 25 graded eval cases, 13 deterministic graders and an LLM judge. Prompts are
+           versioned in Langfuse and reach production only after they pass; every call is traced
+           and priced.</p>
 
-        <p>The part I'm proudest of is the loop from production back to the dataset. Reviewing
-           real sessions in Langfuse showed founders with vague answers still getting a confident
-           verdict — something no unit test could see. Those sessions became regression cases,
-           and the suite now catches it. The same suite caught a prompt change that read well and
-           did nothing, before it shipped.</p>
+        <p>Proudest of: turning production failures into regression cases. Vague answers were
+           getting confident verdicts — invisible to unit tests, now caught by the suite.</p>
 
-        <p class="proj__honest"><b>What I'd do differently:</b> pay attention to the cost of the
-           evaluation pipeline far earlier — at the specification stage, not after it works. I'd
-           move to a cheaper model for the eval runs from the start and do the budget maths
-           before running the pipeline rather than discovering the bill afterwards.</p>
+        <p class="proj__honest"><b>What I'd do differently:</b> budget the eval pipeline at the
+           spec stage, not after the bill arrives.</p>
 
         <p class="links links--sm">
           <a href="https://business-idea-evaluator-rose.vercel.app" target="_blank" rel="noopener">Live demo</a>
